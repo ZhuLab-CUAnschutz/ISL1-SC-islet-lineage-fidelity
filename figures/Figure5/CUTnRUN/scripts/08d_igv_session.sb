@@ -1,0 +1,24 @@
+#!/bin/bash
+#SBATCH --job-name=tc_igv_session
+#SBATCH --account=amc-general
+#SBATCH --partition=acpu
+#SBATCH --qos=cpu-normal
+#SBATCH --time=00:15:00
+#SBATCH --cpus-per-task=1
+#SBATCH --mem=3G
+#SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_cutnrun_timecourse/logs/igv_session.%j.out
+
+# Figure 5, step 08d: the IGV session for the genome-browser panels (scripts/tracks_session.py; paths relative to the
+# tracks folder of CUTnRUN step 08c, results/tracks): per-day mean ISL1 and IgG tracks and consensus peaks.
+# Copied to CUTnRUN/results/tracks on /pl/active with the tracks (untracked).
+#   sbatch --dependency=afterok:<08c> scripts/08d_igv_session.sb   (from figures/Figure5/CUTnRUN/)
+
+set -euo pipefail
+source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/CUTnRUN/study_config/config.sh
+T=${OUT_DIR}/tracks
+[[ -d "${T}/groups/ISL1" ]] || { echo "ERROR: run CUTnRUN step 08c first" >&2; exit 1; }
+"${TOOLS}/python" -I "${FIG_DIR}/scripts/tracks_session.py" "${T}"
+
+KEEP=${STUDY_DIR}/results/tracks
+cp "${T}/igv_session.xml" "${KEEP}/"
+echo "copied to ${KEEP}"

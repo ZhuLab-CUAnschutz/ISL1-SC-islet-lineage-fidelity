@@ -1,0 +1,16 @@
+sample	label	replicate	batch	fastq_r1
+Screen_1_Unsort	Unsort	1	2	Screen_1_Unsort_S1_L002_R1_001.fastq.gz
+Screen_2_Unsort	Unsort	2	2	Screen_2_Unsort_S5_L002_R1_001.fastq.gz
+Screen_1_Alpha	Alpha	1	2	Screen_1_Alpha_S2_L002_R1_001.fastq.gz
+Screen_2_Alpha	Alpha	2	2	Screen_2_Alpha_S6_L002_R1_001.fastq.gz
+Screen_1_Beta	Beta	1	2	Screen_1_Beta_S3_L002_R1_001.fastq.gz
+Screen_2_Beta	Beta	2	2	Screen_2_Beta_S7_L002_R1_001.fastq.gz
+Screen_1_EC	EC	1	2	Screen_1_EC_S4_L002_R1_001.fastq.gz
+Screen_2_EC	EC	2	2	Screen_2_EC_S8_L002_R1_001.fastq.gz
+Screen_1_Delta_rep1	Delta	1	1	Screen_1_Delta_rep1_R1_001.fastq.gz
+Screen_1_Delta_rep2	Delta	2	1	Screen_1_Delta_rep2_R1_001.fastq.gz
+Screen_1_Delta_rep3	Delta	3	1	Screen_1_Delta_rep3_R1_001.fastq.gz
+Screen_2_Delta_rep1	Delta	1	1	Screen_2_Delta_rep1_R1_001.fastq.gz
+Screen_2_Delta_rep2	Delta	2	1	Screen_2_Delta_rep2_R1_001.fastq.gz
+Screen_3_Delta_rep1	Delta	1	1	Screen_3_Delta_rep1_R1_001.fastq.gz
+Screen_3_Delta_rep2	Delta	2	1	Screen_3_Delta_rep2_R1_001.fastq.gz

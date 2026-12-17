@@ -1,0 +1,24 @@
+#!/bin/bash
+#SBATCH --job-name=isl1_sc_md5
+#SBATCH --partition=acpu
+#SBATCH --qos=cpu-normal
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=4G
+#SBATCH --time=04:00:00
+#SBATCH --output=/scratch/alpine/hzhu10@xsede.org/ISL1_scRNAseq/logs/md5_check.%j.out
+
+# Step 00: check the 14 FASTQs of the scRNA-seq GEO submission (GSE359115; R1 and R2 of the three OCM channels,
+# deposited under the names Cell Ranger uses) in FASTQ_DIR (study_config/config.sh) against
+# study_config/fastq_md5.txt. 4 files in parallel; non-zero exit if any file is missing or differs.
+#   sbatch analysis/00_cellranger/00_md5_check.sb
+
+set -euo pipefail
+source /pl/active/ZhuLab_BDC/GitHub/ISL1_project/scRNAseq/study_config/config.sh
+cd "${FASTQ_DIR}"
+n=$(wc -l < "${REPO_DIR}/study_config/fastq_md5.txt")
+res=$(xargs -P "${SLURM_CPUS_PER_TASK:-1}" -L 1 sh -c 'echo "$0  $1" | md5sum -c - 2>&1' \
+        < "${REPO_DIR}/study_config/fastq_md5.txt" | sort)
+echo "${res}"
+n_ok=$(grep -c ": OK$" <<< "${res}" || true)
+echo "${n_ok}/${n} OK in ${FASTQ_DIR}"
+[[ "${n_ok}" -eq "${n}" ]]
